@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>devix 使い方動画</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #f8fafc; color: #0f172a; }
+  header { background: #0f172a; padding: 28px 20px 36px; text-align: center; position: relative; }
+  header .logo { font-weight: 800; font-size: 34px; letter-spacing: .14em; color: #fff; }
+  header .sub { font-size: 12px; letter-spacing: .08em; color: #94a3b8; margin-top: 6px; }
+  .back-btn { position: absolute; left: 16px; top: 16px; border: none; cursor: pointer;
+    background: #0f766e; color: #fff;
+    font-size: 13px; font-weight: 700; padding: 9px 20px; border-radius: 999px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin-bottom: 8px; }
+  .lead { font-size: 14px; color: #475569; margin-bottom: 28px; line-height: 1.7; }
+  h2 { font-size: 17px; margin: 36px 0 16px; padding-left: 10px; border-left: 4px solid #0f766e; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.05); overflow: hidden; cursor: pointer; transition: box-shadow .15s, transform .15s; }
+  .card:hover { box-shadow: 0 8px 24px rgba(15,23,42,.10); transform: translateY(-2px); }
+  .card.soon { cursor: default; opacity: .55; }
+  .card.soon:hover { box-shadow: 0 1px 2px rgba(15,23,42,.05); transform: none; }
+  .thumb { position: relative; aspect-ratio: 16/9; background: #1e293b; display: flex; align-items: center; justify-content: center; }
+  .thumb .play { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; }
+  .thumb .play::after { content: ""; border-left: 16px solid #0f766e; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+  .thumb .dur { position: absolute; right: 10px; bottom: 10px; background: rgba(15,23,42,.75); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+  .thumb .no { position: absolute; left: 12px; top: 10px; color: rgba(255,255,255,.85); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  .card .body { padding: 16px; }
+  .card h3 { font-size: 15px; margin-bottom: 6px; }
+  .card p { font-size: 12.5px; color: #475569; line-height: 1.6; }
+  .badge { display: inline-block; font-size: 10.5px; font-weight: 700; color: #0f766e; background: #f0fdfa; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+  .device-toggle { display: inline-flex; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 4px; margin-bottom: 8px; }
+  .device-toggle button { border: none; cursor: pointer; background: transparent; color: #475569;
+    font-size: 13px; font-weight: 700; padding: 8px 24px; border-radius: 999px; }
+  .device-toggle button.active { background: #0f766e; color: #fff; }
+  body.sp .thumb { aspect-ratio: 4/5; }
+  footer { text-align: center; font-size: 12px; color: #94a3b8; padding: 32px 20px; }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(2,6,23,.65); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
+  .overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; border: 1px solid #cbd5e1; width: min(880px, 100%); overflow: hidden; }
+  .modal video { width: 100%; display: block; background: #0f172a; max-height: 70vh; }
+  .modal .info { padding: 18px 20px; display: flex; align-items: flex-start; gap: 16px; }
+  .modal .info h3 { font-size: 16px; margin-bottom: 4px; }
+  .modal .info p { font-size: 13px; color: #475569; line-height: 1.6; }
+  .close { margin-left: auto; flex-shrink: 0; border: none; background: #0f766e; color: #fff; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <button class="back-btn" onclick="history.back()">← 戻る</button>
+  <div class="logo">DEVIX</div>
+  <div class="sub">Medical Device Management &amp; Digital Whiteboard</div>
+</header>
+
+<main>
+  <h1>使い方動画</h1>
+  <p class="lead">devixの基本的な使い方を、短い動画で確認できます。見たい動画のサムネイルをクリックしてください。</p>
+  <div class="device-toggle">
+    <button id="btn-pc" onclick="setDevice('pc')">PC版</button>
+    <button id="btn-sp" onclick="setDevice('sp')">スマホ版</button>
+  </div>
+
+  <h2>基本操作</h2>
+  <div class="grid" id="grid-basic"></div>
+
+  <h2>管理者向け</h2>
+  <div class="grid" id="grid-admin"></div>
+</main>
+
+<footer>© 2026 devix / Medical Device Board Project</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <video id="player" controls playsinline></video>
+    <div class="info">
+      <div>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+      </div>
+      <button class="close" onclick="closeModal()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const BASE = "https://video.devix.jp/";
+  const videos = [
+    { cat: "basic", no: "01", title: "ログインとMFA認証", desc: "ログイン方法と、多要素認証（MFA）の設定手順を説明します。", pc: null, sp: null },
+    { cat: "basic", no: "02", title: "機器の配置を変える", desc: "機器アイコンをドラッグ＆ドロップして移動し、配置を更新する方法です。", pc: "02-move-device-pc.mp4", sp: "02-move-device-sp.mp4", durPc: "1:12", durSp: "1:27" },
+    { cat: "basic", no: "03", title: "機器を探す・状態を確認する", desc: "検索と絞り込みで、使いたい機器の場所と状態をすぐに確認できます。", pc: null, sp: null },
+    { cat: "basic", no: "04", title: "注意事項・アラートの見方", desc: "回路交換などのアラート表示と、注意事項の確認方法です。", pc: null, sp: null },
+    { cat: "admin", no: "05", title: "ユーザー登録と権限設定", desc: "スタッフの招待、閲覧者・編集者・管理者の権限の違いを説明します。", pc: null, sp: null },
+    { cat: "admin", no: "06", title: "機器の登録と削除", desc: "新しい機器の登録方法と、不要になった機器の削除方法です。", pc: "06-device-register-pc.mp4", sp: null, durPc: "1:22" },
+  ];
+
+  let device = window.matchMedia("(max-width: 768px)").matches ? "sp" : "pc";
+
+  function fileFor(v) { return device === "sp" ? (v.sp || v.pc) : (v.pc || v.sp); }
+  function durFor(v) { return device === "sp" ? (v.durSp || v.durPc) : (v.durPc || v.durSp); }
+
+  function card(v) {
+    const file = fileFor(v);
+    const soon = !file;
+    return `
+      <div class="card${soon ? " soon" : ""}" ${soon ? "" : `onclick="openModal('${v.no}')"`}>
+        <div class="thumb">
+          <span class="no">VIDEO ${v.no}</span>
+          ${soon ? "" : '<div class="play"></div>'}
+          <span class="dur">${soon ? "準備中" : durFor(v)}</span>
+        </div>
+        <div class="body">
+          <span class="badge">${v.cat === "basic" ? "基本操作" : "管理者向け"}</span>
+          <h3>${v.title}</h3>
+          <p>${v.desc}</p>
+        </div>
+      </div>`;
+  }
+
+  function render() {
+    document.body.classList.toggle("sp", device === "sp");
+    document.getElementById("btn-pc").classList.toggle("active", device === "pc");
+    document.getElementById("btn-sp").classList.toggle("active", device === "sp");
+    document.getElementById("grid-basic").innerHTML = videos.filter(v => v.cat === "basic").map(card).join("");
+    document.getElementById("grid-admin").innerHTML = videos.filter(v => v.cat === "admin").map(card).join("");
+  }
+  function setDevice(d) { device = d; render(); }
+  render();
+
+  function openModal(no) {
+    const v = videos.find(x => x.no === no);
+    const file = fileFor(v);
+    if (!file) return;
+    document.getElementById("modal-title").textContent = v.title;
+    document.getElementById("modal-desc").textContent = v.desc;
+    const player = document.getElementById("player");
+    player.src = BASE + file;
+    document.getElementById("overlay").classList.add("open");
+    player.play();
+  }
+  function closeModal() {
+    const player = document.getElementById("player");
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+    document.getElementById("overlay").classList.remove("open");
+  }
+  document.getElementById("overlay").addEventListener("click", (e) => {
+    if (e.target.id === "overlay") closeModal();
+  });
+</script>
+</body>
+</html>
