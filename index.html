@@ -89,11 +89,20 @@
   const BASE = "https://video.devix.jp/";
   const videos = [
     { cat: "basic", no: "01", title: "ログインとMFA認証", desc: "ログイン方法と、多要素認証（MFA）の設定手順を説明します。", pc: null, sp: null },
-    { cat: "basic", no: "02", title: "機器の配置を変える", desc: "機器アイコンをドラッグ＆ドロップして移動し、配置を更新する方法です。", pc: "02-move-device-pc.mp4", sp: "02-move-device-sp.mp4", durPc: "1:12", durSp: "1:27" },
-    { cat: "basic", no: "03", title: "機器を探す・状態を確認する", desc: "検索と絞り込みで、使いたい機器の場所と状態をすぐに確認できます。", pc: null, sp: null },
-    { cat: "basic", no: "04", title: "注意事項・アラートの見方", desc: "回路交換などのアラート表示と、注意事項の確認方法です。", pc: null, sp: null },
+    { cat: "basic", no: "02", title: "機器の配置を変える", desc: "機器アイコンをドラッグ＆ドロップして移動し、配置を更新する方法です。", pc: "02-move-device-pc.mp4", sp: "02-move-device-sp-v5.mp4", durPc: "1:12", durSp: "1:27" },
+    { cat: "basic", no: "03", title: "機器の場所と状態を確認する", desc: "ボード全体を見て、機器の場所と状態をすぐに確認する方法です。", pc: null, sp: null },
+    { cat: "basic", no: "04", title: "メンテナンス時期の確認と実施", desc: "メンテナンス期限の確認と、実施の記録方法を説明します。", pc: "04-maintenance-pc.mp4", sp: null, durPc: "1:38" },
+    { cat: "basic", no: "14", title: "点検の実施方法", desc: "点検チェックシートを開いて、点検結果を記録する方法です。", pc: "14-inspection-exec-pc.mp4", sp: null, durPc: "1:56" },
+    { cat: "basic", no: "15", title: "点検結果の参照方法", desc: "点検結果の一覧・絞り込み・詳細確認と、PDF・CSV出力を説明します。", pc: "15-inspection-result-pc.mp4", sp: null, durPc: "1:06" },
     { cat: "admin", no: "05", title: "ユーザー登録と権限設定", desc: "スタッフの招待、閲覧者・編集者・管理者の権限の違いを説明します。", pc: null, sp: null },
     { cat: "admin", no: "06", title: "機器の登録と削除", desc: "新しい機器の登録方法と、不要になった機器の削除方法です。", pc: "06-device-register-pc.mp4", sp: null, durPc: "1:22" },
+    { cat: "admin", no: "07", title: "病棟と病室の作成方法", desc: "病棟エリアと病室を作成し、配置先として使えるようにする方法です。", pc: "07-ward-room-pc.mp4", sp: null, durPc: "2:06" },
+    { cat: "admin", no: "08", title: "ストックエリアの作成方法", desc: "ストックエリアを作成し、機器を移動できるようにする方法です。", pc: "08-stock-area-pc.mp4", sp: null, durPc: "1:21" },
+    { cat: "admin", no: "09", title: "メンテナンスの追加方法", desc: "機種・型式ごとにメンテナンスを作成し、周期を設定する方法です。", pc: "09-maintenance-add-pc.mp4", sp: null, durPc: "2:46" },
+    { cat: "admin", no: "10", title: "感染症設定と感染情報の付与", desc: "感染症の設定と、病棟・機器への感染情報の付与・解除方法です。", pc: "10-infection-pc.mp4", sp: null, durPc: "2:05" },
+    { cat: "admin", no: "11", title: "エリアの並び替え方法", desc: "病棟エリアとストックエリアの表示順を並び替える方法です。", pc: "11-layout-pc.mp4", sp: null, durPc: "1:19" },
+    { cat: "admin", no: "12", title: "機器アイコンの並び順変更", desc: "各エリア内の機器アイコンの並び順を、種別ごとに変更する方法です。", pc: "12-device-layout-pc.mp4", sp: null, durPc: "1:01" },
+    { cat: "admin", no: "13", title: "点検表の作成方法", desc: "点検表の種類・機種・型式と、点検項目の作成方法を説明します。", pc: "13-inspection-sheet-pc.mp4", sp: null, durPc: "3:06" },
   ];
 
   let device = window.matchMedia("(max-width: 768px)").matches ? "sp" : "pc";
