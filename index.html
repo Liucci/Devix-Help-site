@@ -18,7 +18,7 @@
   h1 { font-size: 26px; margin-bottom: 8px; }
   .lead { font-size: 14px; color: #475569; margin-bottom: 28px; line-height: 1.7; }
   h2 { font-size: 17px; margin: 36px 0 16px; padding-left: 10px; border-left: 4px solid #0f766e; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
   .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.05); overflow: hidden; cursor: pointer; transition: box-shadow .15s, transform .15s; }
   .card:hover { box-shadow: 0 8px 24px rgba(15,23,42,.10); transform: translateY(-2px); }
   .card.soon { cursor: default; opacity: .55; }
@@ -28,7 +28,7 @@
   .thumb .play::after { content: ""; border-left: 16px solid #0f766e; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
   .thumb .dur { position: absolute; right: 10px; bottom: 10px; background: rgba(15,23,42,.75); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
   .thumb .no { position: absolute; left: 12px; top: 10px; color: rgba(255,255,255,.85); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-  .card .body { padding: 16px; }
+  .card .body { padding: 12px 14px; }
   .card h3 { font-size: 15px; margin-bottom: 6px; }
   .card p { font-size: 12.5px; color: #475569; line-height: 1.6; }
   .badge { display: inline-block; font-size: 10.5px; font-weight: 700; color: #0f766e; background: #f0fdfa; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
@@ -36,7 +36,8 @@
   .device-toggle button { border: none; cursor: pointer; background: transparent; color: #475569;
     font-size: 13px; font-weight: 700; padding: 8px 24px; border-radius: 999px; }
   .device-toggle button.active { background: #0f766e; color: #fff; }
-  body.sp .thumb { aspect-ratio: 4/5; }
+  body.sp .thumb { aspect-ratio: 16/9; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   footer { text-align: center; font-size: 12px; color: #94a3b8; padding: 32px 20px; }
   .overlay { display: none; position: fixed; inset: 0; background: rgba(2,6,23,.65); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
   .overlay.open { display: flex; }
@@ -87,6 +88,8 @@
 
 <script>
   const BASE = "https://video.devix.jp/";
+  const VIDEO_BASE = BASE + "videos/";
+  const THUMB_BASE = BASE + "thumbs/";
   const videos = [
     { cat: "basic", no: "01", title: "ログインとMFA認証", desc: "ログイン方法と、多要素認証（MFA）の設定手順を説明します。", pc: null, sp: null },
     { cat: "basic", no: "02", title: "機器の配置を変える", desc: "機器アイコンをドラッグ＆ドロップして移動し、配置を更新する方法です。", pc: "02-move-device-pc.mp4", sp: "02-move-device-sp-v5.mp4", durPc: "1:12", durSp: "1:27" },
@@ -116,15 +119,12 @@
     return `
       <div class="card${soon ? " soon" : ""}" ${soon ? "" : `onclick="openModal('${v.no}')"`}>
         <div class="thumb">
+          ${soon ? "" : `<img src="${THUMB_BASE}${file.replace(".mp4", ".jpg")}" alt="" loading="lazy" />`}
           <span class="no">VIDEO ${v.no}</span>
           ${soon ? "" : '<div class="play"></div>'}
           <span class="dur">${soon ? "準備中" : durFor(v)}</span>
         </div>
-        <div class="body">
-          <span class="badge">${v.cat === "basic" ? "基本操作" : "管理者向け"}</span>
-          <h3>${v.title}</h3>
-          <p>${v.desc}</p>
-        </div>
+
       </div>`;
   }
 
@@ -145,7 +145,7 @@
     document.getElementById("modal-title").textContent = v.title;
     document.getElementById("modal-desc").textContent = v.desc;
     const player = document.getElementById("player");
-    player.src = BASE + file;
+    player.src = VIDEO_BASE + file;
     document.getElementById("overlay").classList.add("open");
     player.play();
   }
