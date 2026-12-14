@@ -145,7 +145,7 @@
     document.getElementById("modal-title").textContent = v.title;
     document.getElementById("modal-desc").textContent = v.desc;
     const player = document.getElementById("player");
-    player.src = VIDEO_BASE + file;
+    player.src = VIDEO_BASE + file + "?v=20261214";
     document.getElementById("overlay").classList.add("open");
     player.play();
   }
