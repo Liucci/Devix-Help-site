@@ -51,7 +51,7 @@
 </head>
 <body>
 <header>
-  <button class="back-btn" onclick="history.back()">← 戻る</button>
+  <button class="back-btn" onclick="goBack()">← 戻る</button>
   <div class="logo">DEVIX</div>
   <div class="sub">Medical Device Management &amp; Digital Whiteboard</div>
 </header>
@@ -159,6 +159,10 @@
   document.getElementById("overlay").addEventListener("click", (e) => {
     if (e.target.id === "overlay") closeModal();
   });
+  function goBack() {
+    if (history.length > 1 && document.referrer) { history.back(); }
+    else { window.close(); }
+  }
 </script>
 </body>
 </html>
