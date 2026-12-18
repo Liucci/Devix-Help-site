@@ -91,7 +91,7 @@
   const VIDEO_BASE = BASE + "videos/";
   const THUMB_BASE = BASE + "thumbs/";
   const videos = [
-    { cat: "basic", no: "01", title: "ログインとMFA認証", desc: "ログイン方法と、多要素認証（MFA）の設定手順を説明します。", pc: null, sp: null },
+    { cat: "basic", no: "01", title: "ログインとMFA認証", desc: "ログイン方法と、メール認証コードの入力手順を説明します。", pc: "01-login-mfa-pc.mp4", sp: null, durPc: "1:07" },
     { cat: "basic", no: "02", title: "機器の配置を変える", desc: "機器アイコンをドラッグ＆ドロップして移動し、配置を更新する方法です。", pc: "02-move-device-pc.mp4", sp: "02-move-device-sp-v5.mp4", durPc: "1:12", durSp: "1:27" },
     { cat: "basic", no: "03", title: "機器の場所と状態を確認する", desc: "ボード全体を見て、機器の場所と状態をすぐに確認する方法です。", pc: null, sp: null },
     { cat: "basic", no: "04", title: "メンテナンス時期の確認と実施", desc: "メンテナンス期限の確認と、実施の記録方法を説明します。", pc: "04-maintenance-pc.mp4", sp: null, durPc: "1:38" },
@@ -120,7 +120,6 @@
       <div class="card${soon ? " soon" : ""}" ${soon ? "" : `onclick="openModal('${v.no}')"`}>
         <div class="thumb">
           ${soon ? "" : `<img src="${THUMB_BASE}${file.replace(".mp4", ".jpg")}" alt="" loading="lazy" />`}
-          <span class="no">VIDEO ${v.no}</span>
           ${soon ? "" : '<div class="play"></div>'}
           <span class="dur">${soon ? "準備中" : durFor(v)}</span>
         </div>
